@@ -67,6 +67,18 @@
 
   </div>
 
+  <div id="historyArea">
+
+  <h2>ENDLESS TUE</h2>
+
+  <div id="history"></div>
+
+  <button id="clearHistory">
+    記憶消去
+  </button>
+
+</div>
+
   <script>
 
 // BGM
@@ -123,22 +135,6 @@ $("#startBtn").click(function(){
   }, 500);
 
 });
-
-  // BGM ON/OFF
-
-// $("#bgmBtn").click(function () {
-
-//   if (bgm.paused) {
-
-//     bgm.play();
-
-//   } else {
-
-//     bgm.pause();
-
-//   }
-
-// });
 
 // シーン1
 
@@ -245,8 +241,62 @@ function scene2() {
 }
 
 // シーン3
-
 function scene3() {
+
+  $("#character")
+    .fadeOut(300, function () {
+
+      $(this)
+        .attr(
+          "src",
+          "./img/road.png"
+        )
+        .fadeIn(300);
+
+    });
+
+  typeText(
+    "そういえば、好きな音楽ってある？",
+    function () {
+
+      $("#choices").html(`
+        <button
+          class="choiceBtn"
+          id="animeBtn"
+        >
+          アニソン
+        </button>
+
+        <button
+          class="choiceBtn"
+          id="kpopBtn"
+        >
+          K-POP
+        </button>
+      `);
+
+      $("#animeBtn").click(function () {
+
+        love++;
+
+        scene4();
+
+      });
+
+      $("#kpopBtn").click(function () {
+
+        scene4();
+
+      });
+
+    }
+  );
+
+}
+
+// シーン4
+
+function scene4() {
 
   gameBgm.pause();
   gameBgm.currentTime = 0;
@@ -259,8 +309,8 @@ function scene3() {
 
       $(this)
         .attr(
-    "src",
-    "./img/park.png"
+          "src",
+          "./img/park.png"
         )
         .fadeIn(300);
 
@@ -300,43 +350,119 @@ function ending() {
 
   const num = Math.random();
 
-  let result = "";
+ let result = "";
+let endingName = "";
 
-  // TRUE END
+ if(love >= 3){
 
-  if (love >= 2 && num < 0.7) {
+  if(num < 0.6){
+
+    result =
+      "何回火曜日を繰り返しても、\nきっと私は君を好きになる。";
+
+    endingName =
+      "SECRET END";
+
+   $("#character")
+  .fadeOut(300,function(){
+
+    $(this)
+      .attr("src","./img/hidden.png")
+      .fadeIn(1000);
+
+  });
+
+  }else{
 
     result =
       "嬉しい、私も好きだよ";
 
+    endingName =
+      "TRUE END";
+
   }
 
-  // 成功
+}else if(love === 2){
 
-  else if (num < 0.5) {
+  if(num < 0.7){
+
+    result =
+      "嬉しい、私も好きだよ";
+
+    endingName =
+      "TRUE END";
+
+  }else{
 
     result =
       "私も友達としては好きだよ";
 
+    endingName =
+      "FRIEND END";
+
   }
 
-  // 保留
+}else if(love === 1){
 
-  else if (num < 0.8) {
+  if(num < 0.6){
+
+    result =
+      "私も友達としては好きだよ";
+
+    endingName =
+      "FRIEND END";
+
+  }else{
 
     result =
       "ごめん、少し考えさせて…";
 
+    endingName =
+      "PENDING END";
+
   }
 
-  // 失敗
+}else{
 
-  else {
+  if(num < 0.7){
+
+    result =
+      "ごめん、少し考えさせて…";
+
+    endingName =
+      "PENDING END";
+
+  }else{
 
     result =
       "キモ";
 
+    endingName =
+      "KIMO END";
+
   }
+
+}
+
+  // 履歴保存
+const history =
+  JSON.parse(
+    localStorage.getItem("history")
+  ) || [];
+
+history.push({
+  name: playerName,
+  ending: endingName
+});
+
+localStorage.setItem(
+  "history",
+  JSON.stringify(history)
+);
+
+displayHistory();
+
+$("#historyArea").show();
 
  // エンディング効果音
 resultSe.play();
@@ -354,6 +480,8 @@ typeText(result);
   `);
 
 }
+
+
 
 // タイピング演出
 
@@ -393,6 +521,43 @@ function typeText(text, callback){
   }, 50);
 
 }
+
+// 履歴表示
+function displayHistory(){
+  const history =
+    JSON.parse(localStorage.getItem("history")) || [];
+
+  let html = "";
+
+  for(let i = 0; i < history.length; i++){
+
+  html += `
+  <div class="historyCard">
+
+    <strong>${history[i].name}</strong><br>
+
+    ${history[i].ending}
+
+  </div>
+`;
+
+  }
+
+  $("#history").html(html);
+
+}
+
+$("#clearHistory").on("click", function(){
+
+  localStorage.removeItem("history");
+
+  $("#history").html(`
+    <p class="emptyMessage">
+      記憶は消去されました...
+    </p>
+  `);
+
+});
 
 
   </script>

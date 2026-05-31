@@ -6,7 +6,7 @@ body {
 
   font-family: sans-serif;
 
-  overflow: hidden;
+  overflow: auto;
 
 }
 
@@ -219,23 +219,89 @@ body {
 
 }
 
-/* BGMボタン */
-/* 
-#bgmBtn {
+#historyArea{
 
-  position: absolute;
+  display:none;
 
-  top: 10px;
-  right: 10px;
+  width:800px;
 
-  z-index: 10;
+  margin:20px auto;
 
-  padding: 10px 15px;
+  padding:20px;
 
-  border: none;
+  background:white;
 
-  border-radius: 10px;
+  border-radius:20px;
 
-  background: rgba(255,255,255,0.8);
+  box-shadow:0 0 10px rgba(0,0,0,0.2);
 
-} */
+}
+
+#historyArea h2{
+
+  text-align:center;
+
+  color:#ff5d8f;
+
+  margin-bottom:20px;
+
+}
+
+.historyCard{
+
+  margin:10px 0;
+
+  padding:20px;
+
+  background:#fff0f5;
+
+  border-radius:10px;
+
+}
+
+.historyCard strong{
+
+  font-size:32px;
+
+  display:block;
+
+  margin-bottom:10px;
+
+}
+
+.historyCard{
+
+  font-size:24px;
+
+}
+
+
+#clearHistory{
+
+  margin-top:20px;
+
+  padding:10px 20px;
+
+  border:none;
+
+  border-radius:10px;
+
+  background:#ff8fb3;
+
+  color:white;
+
+  cursor:pointer;
+
+}
+
+.emptyMessage{
+
+  text-align:center;
+
+  color:#999;
+
+  font-style:italic;
+
+  padding:30px;
+
+}
